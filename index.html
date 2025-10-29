@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drowsiness Detection System</title>
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Drowsiness &amp; Distraction Detection System</h1>
+        <p class="subtitle">Real-time monitoring using facial landmarks and head pose estimation</p>
+
+        <div class="main-grid">
+            <div>
+                <div class="card">
+                    <div class="controls">
+                        <button id="startBtn" class="btn btn-primary">Start Detection</button>
+                        <button id="stopBtn" class="btn btn-secondary" disabled>Stop Detection</button>
+                    </div>
+
+                    <div id="alertBox" class="alert-box"></div>
+
+                    <div id="debugInfo" style="padding: 12px; background: var(--color-background); border-radius: var(--radius-base); margin-bottom: 12px; font-size: 12px; color: var(--color-text-secondary); display: none;">
+                        <strong>Debug Info:</strong> <span id="debugText">Initializing...</span>
+                    </div>
+
+                    <div class="video-container">
+                        <video id="video" autoplay muted playsinline></video>
+                        <canvas id="canvas"></canvas>
+                    </div>
+
+                    <div class="status-section">
+                        <div class="status-grid">
+                            <div class="status-item">
+                                <span class="status-label">Status</span>
+                                <span id="statusText" class="status-value normal">Initializing...</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Eye Aspect Ratio (EAR)</span>
+                                <span id="earValue" class="status-value normal">-</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Head Pitch (Up/Down)</span>
+                                <span id="pitchValue" class="status-value normal">-</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Head Yaw (Left/Right)</span>
+                                <span id="yawValue" class="status-value normal">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4>Detection Criteria</h4>
+                    <ul>
+                        <li><strong>Drowsiness:</strong> Triggered when EAR &lt; 0.25 for more than 2 seconds</li>
+                        <li><strong>Distraction:</strong> Triggered when head pitch &gt; 20° or yaw &gt; 25°</li>
+                        <li><strong>EAR Formula:</strong> Calculated from eye landmark distances</li>
+                        <li><strong>Head Pose:</strong> Estimated using facial geometry</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <div class="card metrics-card">
+                    <h3>Detection Metrics</h3>
+
+                    <div class="metric-item">
+                        <div class="metric-label">
+                            <span>Eye Openness</span>
+                            <span id="eyePercent">0%</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div id="eyeBar" class="metric-fill" style="width: 0%; background: var(--color-primary);"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-item">
+                        <div class="metric-label">
+                            <span>Head Stability (Pitch)</span>
+                            <span id="pitchPercent">0%</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div id="pitchBar" class="metric-fill" style="width: 0%; background: var(--color-primary);"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-item">
+                        <div class="metric-label">
+                            <span>Head Stability (Yaw)</span>
+                            <span id="yawPercent">0%</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div id="yawBar" class="metric-fill" style="width: 0%; background: var(--color-primary);"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-item">
+                        <div class="metric-label">
+                            <span>Drowsiness Timer</span>
+                            <span id="timerValue">0.0s</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div id="timerBar" class="metric-fill" style="width: 0%; background: var(--color-warning);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
